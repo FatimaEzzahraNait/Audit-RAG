@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+streamlit
+chromadb
+sentence-transformers
+ollama
+python-dotenv
+requests
+pydantic
+pypdf
+PyYAML>=6.0
+pytest>=8.0

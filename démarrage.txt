@@ -1,0 +1,5 @@
+Lancer le backend
+python -m uvicorn backend.main:app --reload
+lancer le frontend
+python -m streamlit run frontend/app.py 
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload 

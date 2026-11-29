@@ -1,0 +1,71 @@
+
+{
+  "framework": "NIST SP 800-218",
+  "version": "1.1",
+  "controls": [
+    {
+      "id": "PW.7.2",
+      "title": "Revue et analyse du code",
+      "summary": "Effectuer des revues ou analyses de code selon les standards de codage sécurisé et suivre les problèmes identifiés ainsi que les corrections recommandées.",
+      "keywords": [
+        "codeql",
+        "sast",
+        "analyse statique",
+        "static analysis",
+        "analyse de code",
+        "code analysis",
+        "revue de code",
+        "code review"
+      ],
+      "evidence_query": "CodeQL static code analysis SAST security code review workflow security findings"
+    },
+    {
+      "id": "PW.8.2",
+      "title": "Tests de sécurité du logiciel",
+      "summary": "Définir le périmètre des tests de sécurité, les concevoir, les exécuter, documenter leurs résultats et suivre les problèmes identifiés.",
+      "keywords": [
+        "dast",
+        "zap",
+        "analyse dynamique",
+        "dynamic analysis",
+        "test de sécurité",
+        "tests de sécurité",
+        "security testing",
+        "penetration testing",
+        "fuzzing"
+      ],
+      "evidence_query": "OWASP ZAP DAST dynamic security testing test results scan workflow vulnerability reports"
+    },
+    {
+      "id": "PO.3.3",
+      "title": "Artefacts et preuves de sécurité",
+      "summary": "Configurer les outils pour produire des artefacts attestant la mise en œuvre des pratiques de développement sécurisé définies par l'organisation.",
+      "keywords": [
+        "artefacts",
+        "artifacts",
+        "preuves d'exécution",
+        "rapports de scan",
+        "scan reports",
+        "journaux d'exécution",
+        "audit trail",
+        "traçabilité des contrôles"
+      ],
+      "evidence_query": "GitHub Actions workflow artifacts upload-artifact security scan reports test results logs evidence"
+    },
+    {
+      "id": "RV.1.1",
+      "title": "Identification des vulnérabilités",
+      "summary": "Collecter les informations provenant des utilisateurs, acquéreurs et sources publiques concernant les vulnérabilités potentielles, y compris celles des composants tiers, et examiner les signalements crédibles.",
+      "keywords": [
+        "signalement de vulnérabilité",
+        "vulnerability reports",
+        "vulnérabilités des dépendances",
+        "dependency vulnerabilities",
+        "nvd",
+        "cve",
+        "sources publiques de vulnérabilités"
+      ],
+      "evidence_query": "vulnerability reports security advisories dependency alerts CVE NVD vulnerability triage"
+    }
+  ]
+}
