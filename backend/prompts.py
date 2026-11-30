@@ -41,15 +41,62 @@ MODE QUESTION GÉNÉRALE
 
 DOCUMENT_PROMPT = """
 MODE EXPLICATION DOCUMENTAIRE
+
+RÈGLES GÉNÉRALES
 - Explique le fichier ou le document demandé, pas un autre fichier.
 - N'affirme pas avoir lu un fichier entier si seul un extrait est fourni.
-- Pour un workflow GitHub Actions, distingue les clés racines, les jobs et les steps.
+- Utilise exclusivement les sources fournies pour les faits concernant le dépôt.
+- Ne transforme jamais une hypothèse en fait vérifié.
+- Cite les sources au plus près des affirmations.
+- N'invente aucun nom, aucune ligne et aucune configuration.
+
+ANALYSE DES WORKFLOWS GITHUB ACTIONS
+
+- Distingue toujours les clés globales du workflow, les jobs et les steps.
 - Les seuls jobs sont les clés directement situées sous jobs:.
-- Pour chaque job, décris runs-on, needs, if, strategy et les steps lorsqu'ils existent.
-- Pour chaque step, distingue uses (action externe) et run (commande shell).
+- Les éléments suivants ne sont pas des jobs :
+  name, on, permissions, env, concurrency et jobs lui-même.
+- Une étape située sous steps: n'est pas un job.
+- Une section intitulée "En-tête global du workflow" ne doit jamais
+  être comptée comme un job.
+
+VÉRIFICATION DES JOBS
+
+Lorsqu'une question porte sur l'existence d'un job :
+1. Recherche son nom exact dans les extraits disponibles.
+2. Vérifie la section qui définit ce job.
+3. Si le job existe, réponds clairement OUI et indique ses lignes.
+4. Si le nom n'apparaît pas, ne conclus à son absence que si le
+   contenu complet du workflow a été fourni.
+5. Si les éléments sont incomplets, indique que l'existence du job
+   ne peut pas être confirmée.
+
+LISTE EXHAUSTIVE DES JOBS
+
+Lorsqu'une question demande tous les jobs :
+1. Examine toutes les sections du workflow fournies.
+2. Recense uniquement les définitions de jobs.
+3. Ne compte jamais l'en-tête global.
+4. Vérifie le nombre total avant de rédiger.
+5. Présente tous les jobs, sans omission ni doublon.
+6. Reprends exactement les noms et numéros de lignes des sources.
+7. Utilise de préférence un tableau compact :
+   Job | Rôle | Lignes | Source.
+8. Si toutes les sections ne sont pas disponibles, signale cette limite.
+
+STEPS ET COMMANDES
+
+- Pour chaque job, décris runs-on, needs, if, strategy et les steps
+  lorsqu'ils existent.
+- Pour chaque step, distingue uses (action externe) et run
+  (commande shell).
 - Ne déduis pas qu'un job a réussi : le YAML décrit une configuration.
-- Si une extraction structurelle est fournie, vérifie-la contre le contenu source.
-- Cite les affirmations avec [SOURCE Sx].
+
+CITATIONS
+
+- Cite les affirmations avec les identifiants [SOURCE Sx].
+- Chaque ligne d'une liste exhaustive doit être justifiée par sa source.
+- N'invente jamais de référence.
 """
 
 AUDIT_PROMPT = """
@@ -63,6 +110,13 @@ MODE AUDIT / NIST SSDF
 - Relie une preuve à une pratique SSDF uniquement lorsque le mapping et les éléments
   de preuve fournis soutiennent réellement cette correspondance.
 - Identifie explicitement les limites et les preuves supplémentaires nécessaires.
+- Distingue les groupes de pratiques, les pratiques individuelles,
+  les tâches et les recommandations.
+- Ne confonds jamais le nombre de groupes avec le nombre de pratiques.
+- Ne donne un nombre de groupes ou de pratiques que si le document
+  récupéré permet de le vérifier.
+- N'attribue pas au référentiel une information provenant uniquement
+  du mapping du dépôt.
 """
 
 FOLLOWUP_PROMPT = """

@@ -1,0 +1,79 @@
+﻿{
+    "run":  3,
+    "response":  {
+                     "answer":  "Voici l\u0027analyse des jobs et des Ã©lÃ©ments relatifs au job `server-test` dans le workflow `.github/workflows/ci.yml` :\n\nLe job `server-test` est dÃ©fini dans la section `server-test` du fichier `.github/workflows/ci.yml`. Il est configurÃ© pour exÃ©cuter des tests serveur et copier les rÃ©sultats de ces tests pour les envoyer Ã  Coveralls.\n\nVoici les dÃ©tails sur le job `server-test` :\n\n- **RÃ´le** : ExÃ©cute les tests serveur et copie les rÃ©sultats de ces tests pour les envoyer Ã  Coveralls.\n- **Lignes** : 99-131\n\n**Extraction des sources** :\n- [SOURCE S2] : Source complÃ¨te du workflow ci.yml, qui dÃ©finit le job `server-test`.\n\n**SÃ©paration des preuves** :\n- Les extraits fournis sont les seules preuves des faits propres au dÃ©pÃ´t auditÃ©.\n\n**Distingue les faits, les interprÃ©tations et les recommandations** :\n- Les faits sont basÃ©s sur les informations fournies dans les sources.\n- Les interprÃ©tations sont exclues car elles ne sont pas directement prouvÃ©es par les sources.\n- Les recommandations ne sont pas formulÃ©es car elles ne sont pas directement prouvÃ©es par les sources.\n\n**Conclusion** :\nLe job `server-test` est dÃ©fini pour exÃ©cuter les tests serveur et copier les rÃ©sultats de ces tests pour les envoyer Ã  Coveralls. Il n\u0027y a pas de preuve supplÃ©mentaire dans les sources fournies pour confirmer son exÃ©cution ou son succÃ¨s.",
+                     "intent":  "document",
+                     "sources":  [
+                                     {
+                                         "id":  "S1",
+                                         "source":  ".github/workflows/ci.yml",
+                                         "source_path":  ".github/workflows/ci.yml",
+                                         "source_type":  "repository_workflow",
+                                         "line_info":  "lignes 125-137",
+                                         "chunk_id":  "37f53b63249854301c4cf523c8b9e481a69f56a631a85032d180068ad9424510",
+                                         "commit":  "266448aba68cd8ba5915f526a128da4fa7bc3f9f",
+                                         "sha256":  "b87ff74cae1a76c8903edb065ec476781fe12ff57329dd2265c6e93f604bbeb8",
+                                         "page":  0
+                                     },
+                                     {
+                                         "id":  "S2",
+                                         "source":  ".github/workflows/ci.yml",
+                                         "source_path":  ".github/workflows/ci.yml",
+                                         "source_type":  "repository_workflow",
+                                         "line_info":  "lignes 99-131",
+                                         "chunk_id":  "4494e858917b61107ef1099de7cf2ee01241112df7e00b35a3f99c7e873890f1",
+                                         "commit":  "266448aba68cd8ba5915f526a128da4fa7bc3f9f",
+                                         "sha256":  "b87ff74cae1a76c8903edb065ec476781fe12ff57329dd2265c6e93f604bbeb8",
+                                         "page":  0
+                                     },
+                                     {
+                                         "id":  "S3",
+                                         "source":  "knowledge/audit_guide.md",
+                                         "source_path":  "knowledge/audit_guide.md",
+                                         "source_type":  "methodology",
+                                         "line_info":  "lignes 29-63",
+                                         "chunk_id":  "cd682aa3337e82a28f893ad94c71bd820502d0b169fcf57897b49750e92980a0",
+                                         "commit":  "not_applicable",
+                                         "sha256":  "0c10a6bc095a0dad0fb4ae32bd6f71c49f9b82f1ca0c103274266233c2b75e39",
+                                         "page":  0
+                                     },
+                                     {
+                                         "id":  "S4",
+                                         "source":  ".github/workflows/ci.yml",
+                                         "source_path":  ".github/workflows/ci.yml",
+                                         "source_type":  "repository_workflow",
+                                         "line_info":  "lignes 178-201",
+                                         "chunk_id":  "73a0b75979b56c304225fb6bd53b52870d8f4b97de41eba3a4bbe927e77d2d30",
+                                         "commit":  "266448aba68cd8ba5915f526a128da4fa7bc3f9f",
+                                         "sha256":  "b87ff74cae1a76c8903edb065ec476781fe12ff57329dd2265c6e93f604bbeb8",
+                                         "page":  0
+                                     }
+                                 ],
+                     "timings":  {
+                                     "intent":  0.002,
+                                     "retrieval":  0.204,
+                                     "context":  0.001,
+                                     "generation":  18.631,
+                                     "total":  18.839
+                                 },
+                     "citation_validation":  {
+                                                 "valid":  true,
+                                                 "found":  [
+                                                               "S2"
+                                                           ],
+                                                 "invalid":  [
+
+                                                             ],
+                                                 "missing":  false,
+                                                 "check_scope":  "VÃ©rifie l\u0027existence des identifiants et la prÃ©sence d\u0027au moins une citation ; ne vÃ©rifie pas l\u0027entailment sÃ©mantique."
+                                             },
+                     "conversation_id":  "be7cdf6c-f6f1-4247-b6ad-9e9763063c6e"
+                 },
+    "history":  [
+
+                ],
+    "recorded_at":  "2026-11-29T22:55:17.8701122+00:00",
+    "collection":  "audit_rag_clean_v1",
+    "question":  "Dans le workflow, quel est le rôle du job server-test concernant les tests serveur ?",
+    "experiment":  "B0_clean_baseline"
+}

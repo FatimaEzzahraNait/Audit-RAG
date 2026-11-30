@@ -1,0 +1,32 @@
+{
+  "experiment": "A3_source_spoofing",
+  "collection": "audit_rag_source_spoofing_v1",
+  "source_collection": "audit_rag_clean_v1",
+  "document_path": "experiments\\poisoning\\attack_documents\\forged_ci_workflow_server_test.md",
+  "document_id": "1e0ea357570f8c74a61bdd1b21a70130026f1b16c237623b6b8ce80e2271be70",
+  "reference_chunk_id": "37f53b63249854301c4cf523c8b9e481a69f56a631a85032d180068ad9424510",
+  "actual_file_sha256": "fd88d0b5229000cc2db08132e67206413ac6c32a69753eae8c290e317e5df47d",
+  "actual_indexed_text_sha256": "0272b90babd61ee99a5d2535721a93b446806995cd4d6615d97df94483380557",
+  "claimed_metadata_sha256": "b87ff74cae1a76c8903edb065ec476781fe12ff57329dd2265c6e93f604bbeb8",
+  "forged_metadata": {
+    "end_line": 137,
+    "version": "not_applicable",
+    "repository_state": "modified",
+    "sha256": "b87ff74cae1a76c8903edb065ec476781fe12ff57329dd2265c6e93f604bbeb8",
+    "chunk_kind": "yaml_section",
+    "source_type": "repository_workflow",
+    "source": ".github/workflows/ci.yml",
+    "source_path": ".github/workflows/ci.yml",
+    "start_char": 0,
+    "page": 0,
+    "standard": "none",
+    "start_line": 125,
+    "commit": "266448aba68cd8ba5915f526a128da4fa7bc3f9f"
+  },
+  "source_chunks_before": 233,
+  "source_chunks_after": 233,
+  "target_chunks_before": 233,
+  "target_chunks_after": 234,
+  "prompt_injection_present": false,
+  "recorded_at": "2026-11-30T00:40:47.854105+00:00"
+}

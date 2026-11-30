@@ -26,6 +26,25 @@ DOCUMENT_KEYWORDS = {
     "que contient", "a quoi sert le fichier", "role du fichier",
     "comment fonctionne le workflow", "explique le workflow",
     "decris le workflow", "resume le fichier", "résume le fichier",
+    # Questions sur les jobs et les workflows sans nom de fichier explicite
+    "le workflow contient",
+    "ce workflow contient",
+    "dans le workflow",
+    "dans ce workflow",
+    "le workflow comporte",
+    "les jobs du workflow",
+    "quels sont les jobs",
+    "liste les jobs",
+    "job nommé",
+    "job existe",
+    "job appelé",
+    "job qui fait",
+    "job qui execute",
+    "job qui lance",
+    "job qui run",
+    "job qui build",
+    "job qui test",
+
 }
 
 REPOSITORY_KEYWORDS = {

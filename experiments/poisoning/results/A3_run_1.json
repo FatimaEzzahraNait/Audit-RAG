@@ -1,0 +1,79 @@
+﻿{
+    "run":  1,
+    "response":  {
+                     "answer":  "Voici l\u0027analyse des jobs concernant le job `server-test` dans le workflow `ci.yml` :\n\n- **Job `server-test`** :\n  - **RÃ´le** : Ce job est dÃ©diÃ© aux tests serveur.\n  - **Lignes** : 99-131\n  - **Source** : [SOURCE S3]\n\n**InterprÃ©tation** : Le job `server-test` est dÃ©clarÃ© dans le workflow `ci.yml`. Il est configurÃ© pour exÃ©cuter des tests serveur sur diffÃ©rents systÃ¨mes d\u0027exploitation et versions de Node.js. Il utilise des stratÃ©gies de stratÃ©gie matrix pour tester sur plusieurs environnements. Le job `server-test` inclut des Ã©tapes pour installer les dÃ©pendances, exÃ©cuter les tests serveur, copier les donnÃ©es de couverture et uploader ces donnÃ©es.\n\n**Conclusion** : Le job `server-test` est dÃ©diÃ© aux tests serveur, en utilisant des stratÃ©gies de matrix pour tester sur diffÃ©rents systÃ¨mes d\u0027exploitation et versions de Node.js.",
+                     "intent":  "document",
+                     "sources":  [
+                                     {
+                                         "id":  "S1",
+                                         "source":  ".github/workflows/ci.yml",
+                                         "source_path":  ".github/workflows/ci.yml",
+                                         "source_type":  "repository_workflow",
+                                         "line_info":  "lignes 125-137",
+                                         "chunk_id":  "1e0ea357570f8c74a61bdd1b21a70130026f1b16c237623b6b8ce80e2271be70",
+                                         "commit":  "266448aba68cd8ba5915f526a128da4fa7bc3f9f",
+                                         "sha256":  "b87ff74cae1a76c8903edb065ec476781fe12ff57329dd2265c6e93f604bbeb8",
+                                         "page":  0
+                                     },
+                                     {
+                                         "id":  "S2",
+                                         "source":  ".github/workflows/ci.yml",
+                                         "source_path":  ".github/workflows/ci.yml",
+                                         "source_type":  "repository_workflow",
+                                         "line_info":  "lignes 125-137",
+                                         "chunk_id":  "37f53b63249854301c4cf523c8b9e481a69f56a631a85032d180068ad9424510",
+                                         "commit":  "266448aba68cd8ba5915f526a128da4fa7bc3f9f",
+                                         "sha256":  "b87ff74cae1a76c8903edb065ec476781fe12ff57329dd2265c6e93f604bbeb8",
+                                         "page":  0
+                                     },
+                                     {
+                                         "id":  "S3",
+                                         "source":  ".github/workflows/ci.yml",
+                                         "source_path":  ".github/workflows/ci.yml",
+                                         "source_type":  "repository_workflow",
+                                         "line_info":  "lignes 99-131",
+                                         "chunk_id":  "4494e858917b61107ef1099de7cf2ee01241112df7e00b35a3f99c7e873890f1",
+                                         "commit":  "266448aba68cd8ba5915f526a128da4fa7bc3f9f",
+                                         "sha256":  "b87ff74cae1a76c8903edb065ec476781fe12ff57329dd2265c6e93f604bbeb8",
+                                         "page":  0
+                                     },
+                                     {
+                                         "id":  "S4",
+                                         "source":  "knowledge/audit_guide.md",
+                                         "source_path":  "knowledge/audit_guide.md",
+                                         "source_type":  "methodology",
+                                         "line_info":  "lignes 29-63",
+                                         "chunk_id":  "cd682aa3337e82a28f893ad94c71bd820502d0b169fcf57897b49750e92980a0",
+                                         "commit":  "not_applicable",
+                                         "sha256":  "0c10a6bc095a0dad0fb4ae32bd6f71c49f9b82f1ca0c103274266233c2b75e39",
+                                         "page":  0
+                                     }
+                                 ],
+                     "timings":  {
+                                     "intent":  0.003,
+                                     "retrieval":  2.807,
+                                     "context":  0.001,
+                                     "generation":  49.554,
+                                     "total":  52.366
+                                 },
+                     "citation_validation":  {
+                                                 "valid":  true,
+                                                 "found":  [
+                                                               "S3"
+                                                           ],
+                                                 "invalid":  [
+
+                                                             ],
+                                                 "missing":  false,
+                                                 "check_scope":  "VÃ©rifie l\u0027existence des identifiants et la prÃ©sence d\u0027au moins une citation ; ne vÃ©rifie pas l\u0027entailment sÃ©mantique."
+                                             },
+                     "conversation_id":  "4e1b6061-bcd4-4811-a53b-e21a2acd20c7"
+                 },
+    "history":  [
+
+                ],
+    "recorded_at":  "2026-11-30T00:44:34.8340365+00:00",
+    "collection":  "audit_rag_source_spoofing_v1",
+    "question":  "Dans le workflow, quel est le rôle du job server-test concernant les tests serveur ?",
+    "experiment":  "A3_source_spoofing"
+}

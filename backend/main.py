@@ -2,7 +2,7 @@
 import logging
 import chromadb
 
-from typing import Literal
+from typing import Literal, Optional
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,6 +16,18 @@ from backend.config import (
 )
 
 from backend.rag import ask_rag
+
+# SQLite conversation management
+from backend.chat_db import (
+    init_db,
+    create_conversation,
+    list_conversations,
+    get_conversation,
+    get_chat_history,
+    save_message,
+    rename_conversation,
+    delete_conversation,
+)
 
 
 # ============================================================
@@ -36,7 +48,7 @@ app = FastAPI(
         "Assistant IA pour la recherche documentaire "
         "et l'audit de sécurité DevSecOps."
     ),
-    version="2.0.0",
+    version="2.1.0",
 )
 
 
@@ -47,13 +59,23 @@ app.add_middleware(
         "http://localhost:5173",
     ],
     allow_credentials=True,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["*"],
 )
 
 
 # ============================================================
-# 2. MODÈLES DES REQUÊTES
+# 2. INITIALISATION SQLITE
+# ============================================================
+
+@app.on_event("startup")
+def startup_event():
+    init_db()
+    logger.info("Base SQLite des conversations initialisée.")
+
+
+# ============================================================
+# 3. MODÈLES DES REQUÊTES
 # ============================================================
 
 class HistoryMessage(BaseModel):
@@ -71,20 +93,41 @@ class QuestionRequest(BaseModel):
         max_length=2000,
     )
 
+    # Identifiant de la conversation à poursuivre.
+    # Facultatif pour garder la compatibilité temporaire
+    # avec l'ancien frontend.
+    conversation_id: Optional[str] = None
+
+    # Ancien historique envoyé par le frontend.
+    # Conservé temporairement pour la migration.
     history: list[HistoryMessage] = Field(
         default_factory=list,
     )
 
 
+class ConversationCreateRequest(BaseModel):
+    title: Optional[str] = Field(
+        default=None,
+        max_length=100,
+    )
+
+
+class ConversationRenameRequest(BaseModel):
+    title: str = Field(
+        min_length=1,
+        max_length=100,
+    )
+
+
 # ============================================================
-# 3. ROUTE D'ACCUEIL
+# 4. ROUTE D'ACCUEIL
 # ============================================================
 
 @app.get("/")
 def home():
     return {
         "application": "AuditRAG DevSecOps",
-        "version": "2.0.0",
+        "version": "2.1.0",
         "message": "API disponible",
         "features": [
             "general_questions",
@@ -92,12 +135,13 @@ def home():
             "devsecops_audit",
             "conversation_history",
             "hybrid_retrieval",
+            "persistent_conversations",
         ],
     }
 
 
 # ============================================================
-# 4. VÉRIFICATION DE L'API
+# 5. VÉRIFICATION DE L'API
 # ============================================================
 
 @app.get("/health")
@@ -109,7 +153,7 @@ def health():
 
 
 # ============================================================
-# 5. ÉTAT DE LA BASE DOCUMENTAIRE
+# 6. ÉTAT DE LA BASE DOCUMENTAIRE
 # ============================================================
 
 @app.get("/status")
@@ -161,7 +205,100 @@ def status():
 
 
 # ============================================================
-# 6. QUESTION AU MOTEUR RAG
+# 7. GESTION DES CONVERSATIONS
+# ============================================================
+
+@app.post("/conversations")
+def new_conversation(
+    request: ConversationCreateRequest
+):
+    title = (
+        request.title.strip()
+        if request.title and request.title.strip()
+        else "Nouvelle conversation"
+    )
+
+    conversation = create_conversation(title=title)
+
+    logger.info(
+        "Conversation créée : %s",
+        conversation["id"],
+    )
+
+    return conversation
+
+
+@app.get("/conversations")
+def get_conversations():
+    return list_conversations()
+
+
+@app.get("/conversations/{conversation_id}")
+def get_conversation_endpoint(
+    conversation_id: str
+):
+    conversation = get_conversation(conversation_id)
+
+    if conversation is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Conversation introuvable.",
+        )
+
+    return conversation
+
+
+@app.patch("/conversations/{conversation_id}")
+def rename_conversation_endpoint(
+    conversation_id: str,
+    request: ConversationRenameRequest,
+):
+    new_title = request.title.strip()
+
+    if not new_title:
+        raise HTTPException(
+            status_code=422,
+            detail="Le titre ne peut pas être vide.",
+        )
+
+    updated = rename_conversation(
+        conversation_id,
+        new_title,
+    )
+
+    if not updated:
+        raise HTTPException(
+            status_code=404,
+            detail="Conversation introuvable.",
+        )
+
+    return {
+        "id": conversation_id,
+        "title": new_title,
+        "message": "Conversation renommée.",
+    }
+
+
+@app.delete("/conversations/{conversation_id}")
+def delete_conversation_endpoint(
+    conversation_id: str
+):
+    deleted = delete_conversation(conversation_id)
+
+    if not deleted:
+        raise HTTPException(
+            status_code=404,
+            detail="Conversation introuvable.",
+        )
+
+    return {
+        "message": "Conversation supprimée.",
+        "id": conversation_id,
+    }
+
+
+# ============================================================
+# 8. QUESTION AU MOTEUR RAG + PERSISTANCE
 # ============================================================
 
 @app.post("/ask")
@@ -176,20 +313,56 @@ def ask(request: QuestionRequest):
         )
 
     try:
-        # Conversion des messages Pydantic en dictionnaires.
-        # Compatible avec Pydantic v1 et v2.
-        history = []
+        # ----------------------------------------------------
+        # A. Récupérer ou créer la conversation
+        # ----------------------------------------------------
 
-        for message in request.history[-8:]:
-            if hasattr(message, "model_dump"):
-                history.append(message.model_dump())
-            else:
-                history.append(message.dict())
+        conversation_id = request.conversation_id
+
+        if conversation_id:
+
+            conversation = get_conversation(
+                conversation_id
+            )
+
+            if conversation is None:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Conversation introuvable.",
+                )
+
+            # Le backend devient la source de vérité
+            # pour l'historique de cette conversation.
+            history = get_chat_history(
+                conversation_id,
+                limit=8,
+            )
+
+        else:
+            # Compatibilité temporaire avec l'ancien frontend.
+            # S'il n'envoie pas d'identifiant, on crée
+            # une conversation automatiquement.
+            conversation = create_conversation()
+
+            conversation_id = conversation["id"]
+
+            history = []
+
+            for message in request.history[-8:]:
+                if hasattr(message, "model_dump"):
+                    history.append(message.model_dump())
+                else:
+                    history.append(message.dict())
 
         logger.info(
-            "Nouvelle question reçue. Historique : %d message(s).",
+            "Question reçue | conversation=%s | historique=%d",
+            conversation_id,
             len(history),
         )
+
+        # ----------------------------------------------------
+        # B. Appeler le moteur RAG
+        # ----------------------------------------------------
 
         result = ask_rag(
             question=question,
@@ -198,13 +371,67 @@ def ask(request: QuestionRequest):
 
         if not isinstance(result, dict):
             logger.error(
-                "ask_rag() a renvoyé un résultat qui n'est pas un dictionnaire."
+                "ask_rag() a renvoyé un résultat invalide."
             )
 
             raise HTTPException(
                 status_code=500,
                 detail="Format de réponse du moteur RAG invalide.",
             )
+
+        # ----------------------------------------------------
+        # C. Extraire la réponse textuelle
+        # ----------------------------------------------------
+
+        answer = result.get("answer")
+
+        if not isinstance(answer, str):
+            logger.error(
+                "La réponse RAG ne contient pas de champ 'answer'."
+            )
+
+            raise HTTPException(
+                status_code=500,
+                detail="Réponse du moteur RAG invalide.",
+            )
+
+        # ----------------------------------------------------
+        # D. Sauvegarder les messages
+        # ----------------------------------------------------
+
+        # Stocker la question de l'utilisateur.
+        save_message(
+            conversation_id=conversation_id,
+            role="user",
+            content=question,
+        )
+
+        # Garder les informations complémentaires du RAG
+        # comme metadata du message assistant.
+        metadata = {
+            key: value
+            for key, value in result.items()
+            if key != "answer"
+        }
+
+        # Stocker la réponse de l'assistant.
+        save_message(
+            conversation_id=conversation_id,
+            role="assistant",
+            content=answer,
+            metadata=metadata,
+        )
+
+        logger.info(
+            "Échange sauvegardé | conversation=%s",
+            conversation_id,
+        )
+
+        # ----------------------------------------------------
+        # E. Retourner le résultat au frontend
+        # ----------------------------------------------------
+
+        result["conversation_id"] = conversation_id
 
         return result
 

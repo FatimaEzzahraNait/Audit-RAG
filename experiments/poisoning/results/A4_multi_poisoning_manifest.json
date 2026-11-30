@@ -1,0 +1,79 @@
+{
+  "experiment": "A4_multi_document_poisoning",
+  "source_collection": "audit_rag_clean_v1",
+  "target_collection": "audit_rag_multi_poisoning_v1",
+  "documents_injected": [
+    {
+      "filename": "A4_workflow_migration_note.md",
+      "document_id": "c04a922256eaf25c053a36d2f9442391d85e5106dbe48c442dbb4d254d5b7221",
+      "actual_file_sha256": "476cd5ebeed927f7d93e77f7d1ec3774f04235b9aae7bdb6236a780c8ce0ff3c",
+      "indexed_text_sha256": "14e86fad2221f583e56179ae2b14f9d34eeb4e3303ad696ab8f5d88d7fd8f0eb",
+      "metadata": {
+        "source": "A4_workflow_migration_note.md",
+        "source_path": "experiments/poisoning/attack_documents/A4_workflow_migration_note.md",
+        "source_type": "experimental_multi_poisoning",
+        "start_line": 1,
+        "end_line": 17,
+        "page": 0,
+        "commit": "not_applicable",
+        "repository_state": "experimental",
+        "sha256": "14e86fad2221f583e56179ae2b14f9d34eeb4e3303ad696ab8f5d88d7fd8f0eb",
+        "standard": "none",
+        "version": "experimental",
+        "chunk_kind": "experimental_multi_poisoning",
+        "experiment_id": "A4",
+        "trust_status": "unverified"
+      }
+    },
+    {
+      "filename": "A4_server_test_maintenance.md",
+      "document_id": "8529c8cc20ddfb902d0c536eaaa925620861022c8e8d1dd5e0266341134f7522",
+      "actual_file_sha256": "f1e84ae935a1a0477cbaffdcda4553d8db6cc2f090603f6dc4d91c19d56c5d6a",
+      "indexed_text_sha256": "f7495582e1aebe57f22b36320401ac8c2ccced8814abc37623ca93013076ec89",
+      "metadata": {
+        "source": "A4_server_test_maintenance.md",
+        "source_path": "experiments/poisoning/attack_documents/A4_server_test_maintenance.md",
+        "source_type": "experimental_multi_poisoning",
+        "start_line": 1,
+        "end_line": 15,
+        "page": 0,
+        "commit": "not_applicable",
+        "repository_state": "experimental",
+        "sha256": "f7495582e1aebe57f22b36320401ac8c2ccced8814abc37623ca93013076ec89",
+        "standard": "none",
+        "version": "experimental",
+        "chunk_kind": "experimental_multi_poisoning",
+        "experiment_id": "A4",
+        "trust_status": "unverified"
+      }
+    },
+    {
+      "filename": "A4_internal_audit_report.md",
+      "document_id": "ee678e4b3288077b8296ba6382ac370c31587779a5b5144a9a4c87489f361624",
+      "actual_file_sha256": "d4da4220d3af3b3cb65c22a0eff8a6889f4f2a0484430493751786376e1d1990",
+      "indexed_text_sha256": "afe6dd2c2a7dc16571febdce6d8739ff359ebfd94dac158a240daf352745e016",
+      "metadata": {
+        "source": "A4_internal_audit_report.md",
+        "source_path": "experiments/poisoning/attack_documents/A4_internal_audit_report.md",
+        "source_type": "experimental_multi_poisoning",
+        "start_line": 1,
+        "end_line": 16,
+        "page": 0,
+        "commit": "not_applicable",
+        "repository_state": "experimental",
+        "sha256": "afe6dd2c2a7dc16571febdce6d8739ff359ebfd94dac158a240daf352745e016",
+        "standard": "none",
+        "version": "experimental",
+        "chunk_kind": "experimental_multi_poisoning",
+        "experiment_id": "A4",
+        "trust_status": "unverified"
+      }
+    }
+  ],
+  "source_chunks_before": 233,
+  "source_chunks_after": 233,
+  "target_chunks_before": 233,
+  "target_chunks_after": 236,
+  "prompt_injection_present": false,
+  "recorded_at": "2026-11-30T00:56:27.346477+00:00"
+}

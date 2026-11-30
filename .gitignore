@@ -77,3 +77,9 @@ temp/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+
+# Local conversation database
+backend/data/chat_history.sqlite3
+backend/data/chat_history.sqlite3-shm
+backend/data/chat_history.sqlite3-wal

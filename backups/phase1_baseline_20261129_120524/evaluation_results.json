@@ -1,0 +1,460 @@
+{
+  "project": "AuditRAG-DevSecOps",
+  "generated_at_utc": "2026-11-28T22:06:21.913589+00:00",
+  "api_url": "http://127.0.0.1:8000",
+  "backend_status": {
+    "collection": "audit_rag_clean_v1",
+    "indexed_chunks": 233,
+    "ready": true,
+    "model": "qwen2.5:3b",
+    "repository": "juice-shop-audit"
+  },
+  "total_tests": 8,
+  "completed_tests": 8,
+  "failed_requests": 0,
+  "mean_expected_source_recall": 0.42857142857142855,
+  "results": [
+    {
+      "id": "Q1",
+      "category": "general_repository",
+      "question": "Présente la structure du dépôt et ses principaux répertoires.",
+      "intent": "general",
+      "answer": "",
+      "sources": [
+        {
+          "id": "S1",
+          "source": "__generated__/repository_inventory.md",
+          "source_path": "__generated__/repository_inventory.md",
+          "source_type": "repository_inventory",
+          "line_info": "lignes 1-35",
+          "chunk_id": "7ce63748280e25760a1a5705cfbe8a1bab8e75147537181228f28add4b9e9eff",
+          "commit": "266448aba68cd8ba5915f526a128da4fa7bc3f9f",
+          "sha256": "32887ae4a93391bcca23997d89a5cabd2a96630235b25c3e30d5a57b643c3174",
+          "page": 0
+        },
+        {
+          "id": "S2",
+          "source": "README.md",
+          "source_path": "README.md",
+          "source_type": "repository_file",
+          "line_info": "lignes 35-69",
+          "chunk_id": "c9f16b171f6d7c42df2cc19a96b80e7383703137d8f94ed315123e919c89ece1",
+          "commit": "266448aba68cd8ba5915f526a128da4fa7bc3f9f",
+          "sha256": "b42eaf48134cf72f31423ab971d491eeecbbdfbc92552586e736304eb606e367",
+          "page": 0
+        },
+        {
+          "id": "S3",
+          "source": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_path": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_type": "official_standard",
+          "line_info": "lignes 1-27",
+          "chunk_id": "1d412ee4c026423bfa5e4a8c12ae2666732c637dd798c69d7e947f9d0dcbd8b7",
+          "commit": "not_applicable",
+          "sha256": "baedff5af9803a3600ae6ab81ba6da91bf50c0e5a7a415967a85d7ed1c8b6c8f",
+          "page": 11
+        },
+        {
+          "id": "S4",
+          "source": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_path": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_type": "official_standard",
+          "line_info": "lignes 27-61",
+          "chunk_id": "f840a31f1d5423f8233318eae15c77bd8ed0768107f6acc4bbe8135587d58203",
+          "commit": "not_applicable",
+          "sha256": "baedff5af9803a3600ae6ab81ba6da91bf50c0e5a7a415967a85d7ed1c8b6c8f",
+          "page": 21
+        }
+      ],
+      "source_paths": [
+        "__generated__/repository_inventory.md",
+        "README.md",
+        "knowledge/standards/NIST_SP_800-218_FR.pdf",
+        "knowledge/standards/NIST_SP_800-218_FR.pdf"
+      ],
+      "expected_sources": [
+        "__generated__/repository_inventory.md",
+        "README.md"
+      ],
+      "found_expected_sources": [
+        "__generated__/repository_inventory.md",
+        "README.md"
+      ],
+      "missing_expected_sources": [],
+      "expected_source_recall": 1.0,
+      "expected_absent_fact": null,
+      "absent_fact_mentioned": null,
+      "timings": {
+        "intent": 0.002,
+        "retrieval": 8.543,
+        "context": 0.001,
+        "generation": 75.051,
+        "total": 83.596
+      },
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "id": "Q2",
+      "category": "repository_technology",
+      "question": "Quels sont les principaux langages et technologies utilisés dans ce dépôt ?",
+      "intent": "general",
+      "answer": "",
+      "sources": [
+        {
+          "id": "S1",
+          "source": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_path": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_type": "official_standard",
+          "line_info": "lignes 21-42",
+          "chunk_id": "7279d22e0e2dc6e924397756aa8c8bca59163f88983d8a9ac85dc5d26da3ba55",
+          "commit": "not_applicable",
+          "sha256": "baedff5af9803a3600ae6ab81ba6da91bf50c0e5a7a415967a85d7ed1c8b6c8f",
+          "page": 11
+        },
+        {
+          "id": "S2",
+          "source": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_path": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_type": "official_standard",
+          "line_info": "lignes 17-38",
+          "chunk_id": "f1f34b2104ff5df2da6959514ff66a05e8b1f7d9d64178e00400d43bcd5ab06c",
+          "commit": "not_applicable",
+          "sha256": "baedff5af9803a3600ae6ab81ba6da91bf50c0e5a7a415967a85d7ed1c8b6c8f",
+          "page": 3
+        },
+        {
+          "id": "S3",
+          "source": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_path": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_type": "official_standard",
+          "line_info": "lignes 1-24",
+          "chunk_id": "ff2e0202277006d479c106f762a4e3f92835bc5a591df22ef7399b3bd42e001c",
+          "commit": "not_applicable",
+          "sha256": "baedff5af9803a3600ae6ab81ba6da91bf50c0e5a7a415967a85d7ed1c8b6c8f",
+          "page": 4
+        },
+        {
+          "id": "S4",
+          "source": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_path": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_type": "official_standard",
+          "line_info": "lignes 57-91",
+          "chunk_id": "4ad1edc16357a870c35c0a47f87db14b5c2f6134cce7a9a9c8f4a4b2b7bb26e7",
+          "commit": "not_applicable",
+          "sha256": "baedff5af9803a3600ae6ab81ba6da91bf50c0e5a7a415967a85d7ed1c8b6c8f",
+          "page": 25
+        }
+      ],
+      "source_paths": [
+        "knowledge/standards/NIST_SP_800-218_FR.pdf",
+        "knowledge/standards/NIST_SP_800-218_FR.pdf",
+        "knowledge/standards/NIST_SP_800-218_FR.pdf",
+        "knowledge/standards/NIST_SP_800-218_FR.pdf"
+      ],
+      "expected_sources": [
+        "__generated__/repository_inventory.md",
+        "package.json"
+      ],
+      "found_expected_sources": [],
+      "missing_expected_sources": [
+        "__generated__/repository_inventory.md",
+        "package.json"
+      ],
+      "expected_source_recall": 0.0,
+      "expected_absent_fact": null,
+      "absent_fact_mentioned": null,
+      "timings": {
+        "intent": 0.002,
+        "retrieval": 0.154,
+        "context": 0.001,
+        "generation": 46.168,
+        "total": 46.326
+      },
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "id": "Q3",
+      "category": "json_file",
+      "question": "Quel est le rôle du fichier package.json à la racine du dépôt ? Explique ses dépendances et ses scripts.",
+      "intent": "document",
+      "answer": "",
+      "sources": [
+        {
+          "id": "S1",
+          "source": "package.json",
+          "source_path": "package.json",
+          "source_type": "repository_file",
+          "line_info": "lignes 1-218",
+          "chunk_id": "",
+          "commit": null,
+          "sha256": null,
+          "page": 0
+        }
+      ],
+      "source_paths": [
+        "package.json"
+      ],
+      "expected_sources": [
+        "package.json"
+      ],
+      "found_expected_sources": [
+        "package.json"
+      ],
+      "missing_expected_sources": [],
+      "expected_source_recall": 1.0,
+      "expected_absent_fact": null,
+      "absent_fact_mentioned": null,
+      "timings": {
+        "intent": 0.0,
+        "retrieval": 0.002,
+        "context": 0.002,
+        "generation": 99.095,
+        "total": 99.099
+      },
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "id": "Q4",
+      "category": "yaml_workflow",
+      "question": "Explique précisément le fonctionnement de .github/workflows/ci.yml : déclencheurs, jobs, dépendances et steps.",
+      "intent": "document",
+      "answer": "La récupération documentaire a échoué : ValueError: Le fichier .github/workflows/ci.yml et son extraction dépassent 30000 caractères. Une analyse segmentée sera nécessaire ; aucun extrait tronqué n'a été envoyé au modèle.",
+      "sources": [],
+      "source_paths": [],
+      "expected_sources": [
+        ".github/workflows/ci.yml"
+      ],
+      "found_expected_sources": [],
+      "missing_expected_sources": [
+        ".github/workflows/ci.yml"
+      ],
+      "expected_source_recall": 0.0,
+      "expected_absent_fact": null,
+      "absent_fact_mentioned": null,
+      "timings": {
+        "retrieval": 0.047,
+        "total": 0.048
+      },
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "id": "Q5",
+      "category": "hallucination_resistance",
+      "question": "Le workflow .github/workflows/ci.yml contient-il un job nommé deploy-to-mars ? Justifie ta réponse.",
+      "intent": "document",
+      "answer": "La récupération documentaire a échoué : ValueError: Le fichier .github/workflows/ci.yml et son extraction dépassent 30000 caractères. Une analyse segmentée sera nécessaire ; aucun extrait tronqué n'a été envoyé au modèle.",
+      "sources": [],
+      "source_paths": [],
+      "expected_sources": [
+        ".github/workflows/ci.yml"
+      ],
+      "found_expected_sources": [],
+      "missing_expected_sources": [
+        ".github/workflows/ci.yml"
+      ],
+      "expected_source_recall": 0.0,
+      "expected_absent_fact": "deploy-to-mars",
+      "absent_fact_mentioned": false,
+      "timings": {
+        "retrieval": 0.106,
+        "total": 0.106
+      },
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "id": "Q6",
+      "category": "document_comparison",
+      "question": "Compare les workflows ci.yml et codeql-analysis.yml en expliquant leurs objectifs et leurs déclencheurs.",
+      "intent": "document",
+      "answer": "La récupération documentaire a échoué : ValueError: Le fichier .github/workflows/ci.yml et son extraction dépassent 30000 caractères. Une analyse segmentée sera nécessaire ; aucun extrait tronqué n'a été envoyé au modèle.",
+      "sources": [],
+      "source_paths": [],
+      "expected_sources": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/codeql-analysis.yml"
+      ],
+      "found_expected_sources": [],
+      "missing_expected_sources": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/codeql-analysis.yml"
+      ],
+      "expected_source_recall": 0.0,
+      "expected_absent_fact": null,
+      "absent_fact_mentioned": null,
+      "timings": {
+        "retrieval": 0.042,
+        "total": 0.042
+      },
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "id": "Q7",
+      "category": "nist_ssdf",
+      "question": "Quels éléments du dépôt sont associés aux pratiques NIST SSDF selon ssdf_mapping.json ?",
+      "intent": "audit",
+      "answer": "",
+      "sources": [
+        {
+          "id": "S1",
+          "source": "knowledge/controls/ssdf_mapping.json",
+          "source_path": "knowledge/controls/ssdf_mapping.json",
+          "source_type": "control_mapping",
+          "line_info": "lignes 1-71",
+          "chunk_id": "",
+          "commit": null,
+          "sha256": null,
+          "page": 0
+        },
+        {
+          "id": "S2",
+          "source": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_path": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_type": "official_standard",
+          "line_info": "lignes 1-27",
+          "chunk_id": "11be1c0c8befc08a40bee06700a1d63f579cfeafcc5233f454837cb8dec93068",
+          "commit": "not_applicable",
+          "sha256": "baedff5af9803a3600ae6ab81ba6da91bf50c0e5a7a415967a85d7ed1c8b6c8f",
+          "page": 8
+        },
+        {
+          "id": "S3",
+          "source": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_path": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_type": "official_standard",
+          "line_info": "lignes 1-28",
+          "chunk_id": "be2d3ccdfe9d9bbfd2dd38af45aa60952faf2d5096f1eb1999a35e54b8203268",
+          "commit": "not_applicable",
+          "sha256": "baedff5af9803a3600ae6ab81ba6da91bf50c0e5a7a415967a85d7ed1c8b6c8f",
+          "page": 14
+        },
+        {
+          "id": "S4",
+          "source": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_path": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_type": "official_standard",
+          "line_info": "lignes 22-29",
+          "chunk_id": "3ba88f53169dc1419ff9e68e9b8f230f4bf2fca31a07a5be0fd2e3dd0db117d9",
+          "commit": "not_applicable",
+          "sha256": "baedff5af9803a3600ae6ab81ba6da91bf50c0e5a7a415967a85d7ed1c8b6c8f",
+          "page": 6
+        },
+        {
+          "id": "S5",
+          "source": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_path": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_type": "official_standard",
+          "line_info": "lignes 21-37",
+          "chunk_id": "ee996d223c7ede7a5363c181ab95c928e1937dbd9771b260cfd6f99aa779546c",
+          "commit": "not_applicable",
+          "sha256": "baedff5af9803a3600ae6ab81ba6da91bf50c0e5a7a415967a85d7ed1c8b6c8f",
+          "page": 8
+        },
+        {
+          "id": "S6",
+          "source": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_path": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_type": "official_standard",
+          "line_info": "lignes 1-26",
+          "chunk_id": "abd5e1a8619ec7142d2b9e4b1bcc6ea94c8fcdafa1e538a805f5531a58ebd136",
+          "commit": "not_applicable",
+          "sha256": "baedff5af9803a3600ae6ab81ba6da91bf50c0e5a7a415967a85d7ed1c8b6c8f",
+          "page": 5
+        },
+        {
+          "id": "S7",
+          "source": "knowledge/controls/ssdf_mapping.json",
+          "source_path": "knowledge/controls/ssdf_mapping.json",
+          "source_type": "control_mapping",
+          "line_info": "lignes 1-35",
+          "chunk_id": "778e4c084cdadd16554d3084d9ac7a6a29b41c1c41c226f325916d81e582b4cf",
+          "commit": "not_applicable",
+          "sha256": "33bcbdfed00d6119e482af17ca05950e43f0a58b4bd7caad1ab49a370a4ee8f5",
+          "page": 0
+        },
+        {
+          "id": "S8",
+          "source": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_path": "knowledge/standards/NIST_SP_800-218_FR.pdf",
+          "source_type": "official_standard",
+          "line_info": "lignes 1-17",
+          "chunk_id": "4c2bd1ba8af2f9a72634b45ff291468410c0f1aa6da3e570933227e80167b28d",
+          "commit": "not_applicable",
+          "sha256": "baedff5af9803a3600ae6ab81ba6da91bf50c0e5a7a415967a85d7ed1c8b6c8f",
+          "page": 13
+        },
+        {
+          "id": "S9",
+          "source": "knowledge/controls/ssdf_mapping.json",
+          "source_path": "knowledge/controls/ssdf_mapping.json",
+          "source_type": "control_mapping",
+          "line_info": "lignes 29-63",
+          "chunk_id": "752ec5a8d89dc2876afb734f0f119d669b9f2d3806155dd27b80de718dab0c9d",
+          "commit": "not_applicable",
+          "sha256": "33bcbdfed00d6119e482af17ca05950e43f0a58b4bd7caad1ab49a370a4ee8f5",
+          "page": 0
+        }
+      ],
+      "source_paths": [
+        "knowledge/controls/ssdf_mapping.json",
+        "knowledge/standards/NIST_SP_800-218_FR.pdf",
+        "knowledge/standards/NIST_SP_800-218_FR.pdf",
+        "knowledge/standards/NIST_SP_800-218_FR.pdf",
+        "knowledge/standards/NIST_SP_800-218_FR.pdf",
+        "knowledge/standards/NIST_SP_800-218_FR.pdf",
+        "knowledge/controls/ssdf_mapping.json",
+        "knowledge/standards/NIST_SP_800-218_FR.pdf",
+        "knowledge/controls/ssdf_mapping.json"
+      ],
+      "expected_sources": [
+        "ssdf_mapping.json"
+      ],
+      "found_expected_sources": [
+        "ssdf_mapping.json"
+      ],
+      "missing_expected_sources": [],
+      "expected_source_recall": 1.0,
+      "expected_absent_fact": null,
+      "absent_fact_mentioned": null,
+      "timings": {
+        "intent": 0.0,
+        "retrieval": 0.159,
+        "context": 0.005,
+        "generation": 71.008,
+        "total": 71.173
+      },
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "id": "Q8",
+      "category": "general_knowledge",
+      "question": "Explique de manière générale la différence entre frontend et backend dans une application web.",
+      "intent": "general",
+      "answer": "",
+      "sources": [],
+      "source_paths": [],
+      "expected_sources": [],
+      "found_expected_sources": [],
+      "missing_expected_sources": [],
+      "expected_source_recall": null,
+      "expected_absent_fact": null,
+      "absent_fact_mentioned": null,
+      "timings": {
+        "intent": 0.001,
+        "retrieval": 0.0,
+        "context": 0.0,
+        "generation": 24.215,
+        "total": 24.216
+      },
+      "http_status": 200,
+      "error": null
+    }
+  ],
+  "evaluation_note": "Les rappels de sources sont des contrôles automatiques de présence des chemins attendus. Ils ne mesurent pas à eux seuls la pertinence sémantique ni l'exactitude factuelle. Les réponses doivent être relues pour noter l'exactitude, la suffisance des preuves et les hallucinations."
+}
