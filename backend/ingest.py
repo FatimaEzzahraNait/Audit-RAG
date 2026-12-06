@@ -38,6 +38,14 @@ NIST_PDF = KNOWLEDGE_DIR / "standards" / "NIST_SP_800-218_FR.pdf"
 EXCLUDED_DIRS = {
     ".git", "node_modules", ".venv", "venv", "dist", "build",
     "coverage", "__pycache__", ".angular", ".next", ".cache",
+    "encryptionkeys",
+}
+
+# Fichiers sensibles exclus de l'inventaire documentaire.
+# Les chemins sont relatifs ? la racine du d?p?t audit?.
+EXCLUDED_FILES = {
+    "ctf.key",
+    "ftp/incident-support.kdbx",
 }
 
 IMPORTANT_ROOT_FILES = {
@@ -87,7 +95,11 @@ def calculate_sha256(path: Path) -> str:
 
 
 def _is_excluded(path: Path) -> bool:
-    return any(part in EXCLUDED_DIRS for part in path.parts)
+    if any(part.casefold() in EXCLUDED_DIRS for part in path.parts):
+        return True
+
+    normalized_path = path.as_posix().casefold().removeprefix("./")
+    return normalized_path in EXCLUDED_FILES
 
 
 def build_repository_inventory(repo_dir: Path) -> str:
@@ -103,7 +115,8 @@ def build_repository_inventory(repo_dir: Path) -> str:
                 relative = path.relative_to(repo_dir)
             except ValueError:
                 continue
-            files.append(relative)
+            if not _is_excluded(relative):
+                files.append(relative)
 
     extensions = Counter(
         path.suffix.lower() or "[sans extension]"
@@ -114,7 +127,8 @@ def build_repository_inventory(repo_dir: Path) -> str:
         if p.is_dir() and p.name not in EXCLUDED_DIRS
     )
     root_files = sorted(
-        p.name for p in repo_dir.iterdir() if p.is_file()
+        p.name for p in repo_dir.iterdir()
+        if p.is_file() and not _is_excluded(p.relative_to(repo_dir))
     )
 
     lines = [

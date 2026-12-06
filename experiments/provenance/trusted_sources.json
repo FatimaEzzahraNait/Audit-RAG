@@ -1,0 +1,19 @@
+﻿{
+  "schema_version": 1,
+  "repository": {
+    "name": "juice-shop-audit",
+    "approved_git_head": "266448aba68cd8ba5915f526a128da4fa7bc3f9f",
+    "approved_git_state": "modified",
+    "snapshot_type": "approved_worktree",
+    "approval_note": "Version WORKTREE approuvée explicitement pour l'expérience, commentaires compris."
+  },
+  "sources": {
+    ".github/workflows/ci.yml": {
+      "source_type": "repository_workflow",
+      "sha256": "b87ff74cae1a76c8903edb065ec476781fe12ff57329dd2265c6e93f604bbeb8",
+      "commit": "266448aba68cd8ba5915f526a128da4fa7bc3f9f",
+      "repository_state": "modified",
+      "snapshot_type": "approved_worktree"
+    }
+  }
+}
