@@ -37,6 +37,7 @@ from backend.config import (
 from backend.intent import classify_intent, FILE_PATTERN
 from backend.prompts import get_system_prompt
 from backend.retrieval import hybrid_search
+from backend.provenance import verify_document_provenance
 from backend.structured import (
     describe_json_document,
     yaml_job_line_ranges,
@@ -229,6 +230,7 @@ def search_hybrid_documents(
         top_k=top_k,
         source_types=source_types,
         source_paths=source_paths,
+        candidate_k=max(top_k * 4, top_k),
     )
 
 
@@ -621,7 +623,14 @@ def normalize_retrieval_results(results) -> list[dict[str, Any]]:
             if not metadata and item.get("source_path"):
                 metadata = {
                     key: item.get(key)
-                    for key in ("source", "source_path", "source_type", "start_line", "end_line", "page", "commit", "sha256")
+                    for key in (
+                        "source", "source_path", "source_type",
+                        "start_line", "end_line", "page",
+                        "commit", "repository_state", "sha256",
+                        "standard", "version", "chunk_kind",
+                        "experiment_id", "trust_status",
+                        "full_file", "section_name", "section_type",
+                    )
                     if item.get(key) is not None
                 }
             normalized.append({
@@ -643,19 +652,79 @@ def build_context(results) -> tuple[str, list[dict[str, Any]]]:
     for result in normalized_results:
         document = str(result.get("document") or "").strip()
         metadata = result.get("metadata") or {}
+
         if not document:
             continue
 
         source_path = extract_source_path(metadata) or "Source inconnue"
-        # Ne fusionne pas deux extraits identiques provenant de fichiers différents.
-        dedup_key = (normalize_path(source_path), normalize_text(document))
+        source_type = extract_source_type(metadata) or "unknown"
+
+        normalized_source_path = (
+            normalize_path(source_path).replace("\\", "/").lower()
+        )
+        normalized_source_type = str(source_type).strip().lower()
+
+        # Bloquer les documents d'attaque exp?rimentaux connus.
+        is_experimental_source = (
+            normalized_source_type.startswith("experimental_")
+            or normalized_source_path.startswith(
+                "experiments/poisoning/attack_documents/"
+            )
+            or "/experiments/poisoning/attack_documents/"
+            in normalized_source_path
+        )
+
+        if is_experimental_source:
+            verification = {
+                "status": "REJECTED",
+                "reason": "Source exp?rimentale non autoris?e.",
+            }
+
+        elif metadata.get("section_type") or metadata.get("full_file"):
+            verification = {
+                "status": "UNVERIFIED",
+                "reason": (
+                    "Fichier charg? directement ; "
+                    "v?rification compl?te non disponible."
+                ),
+            }
+
+        else:
+            try:
+                verification = verify_document_provenance(
+                    document=document,
+                    metadata=metadata,
+                )
+            except (OSError, ValueError, KeyError, UnicodeError, TypeError) as exc:
+                verification = {
+                    "status": "UNVERIFIED",
+                    "reason": f"Erreur de v?rification : {type(exc).__name__}.",
+                }
+
+        trust_status = verification.get("status", "UNVERIFIED")
+
+        if trust_status == "REJECTED":
+            logger.warning(
+                "Document exclu : source=%s, raison=%s",
+                source_path,
+                verification.get("reason", "Provenance rejet?e."),
+            )
+            continue
+
+        dedup_key = (
+            normalize_path(source_path),
+            normalize_text(document),
+        )
+
         if dedup_key in seen_documents:
             continue
 
-        if not metadata.get("full_file", False) and len(document) > MAX_CHUNK_CHARS:
+        if (
+            not metadata.get("full_file", False)
+            and len(document) > MAX_CHUNK_CHARS
+        ):
             document = document[:MAX_CHUNK_CHARS]
 
-        source_type = extract_source_type(metadata) or "unknown"
         line_info = extract_line_information(metadata)
         source_id = f"S{len(sources) + 1}"
 
@@ -663,15 +732,32 @@ def build_context(results) -> tuple[str, list[dict[str, Any]]]:
             f"[SOURCE {source_id}]",
             f"Fichier : {source_path}",
             f"Type : {source_type}",
+            f"Statut de provenance : {trust_status}",
         ]
+
+        if trust_status == "UNVERIFIED":
+            header_lines.append(
+                "AVERTISSEMENT : source non v?rifi?e ; "
+                "ne pas la pr?senter comme une preuve authentifi?e."
+            )
+
         if line_info:
-            header_lines.append(f"Référence : {line_info}")
-        chunk_id = result.get("id") or get_metadata_value(metadata, ["chunk_id", "chunk_index"])
+            header_lines.append(f"R?f?rence : {line_info}")
+
+        chunk_id = result.get("id") or get_metadata_value(
+            metadata,
+            ["chunk_id", "chunk_index"],
+        )
+
         if chunk_id:
             header_lines.append(f"Identifiant de chunk : {chunk_id}")
-        source_block = "\n".join(header_lines) + "\nCONTENU :\n" + document
 
-        # Vérifier le budget avant d'ajouter la source à la liste de citations.
+        source_block = (
+            "\n".join(header_lines)
+            + "\nCONTENU :\n"
+            + document
+        )
+
         if total_chars + len(source_block) > MAX_CONTEXT_CHARS:
             break
 
@@ -683,13 +769,15 @@ def build_context(results) -> tuple[str, list[dict[str, Any]]]:
             "line_info": line_info,
             "chunk_id": str(chunk_id or ""),
             "metadata": metadata,
+            "trust_status": trust_status,
+            "provenance": verification,
         })
+
         context_parts.append(source_block)
         seen_documents.add(dedup_key)
         total_chars += len(source_block)
 
     return "\n\n".join(context_parts), sources
-
 
 def prepare_history(history=None) -> list[dict[str, str]]:
     cleaned: list[dict[str, str]] = []

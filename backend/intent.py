@@ -1,4 +1,4 @@
-"""Classification déterministe des intentions utilisateur."""
+﻿"""Deterministic classification of user intents."""
 
 from __future__ import annotations
 
@@ -14,53 +14,49 @@ def normalize_text(text: str) -> str:
 
 
 AUDIT_KEYWORDS = {
-    "audit", "conformite", "controle", "preuve", "preuves", "evidence",
-    "verification", "verifier", "non conforme", "lacune", "risque",
-    "remediation", "remedier", "nist", "ssdf", "gap analysis",
-    "ecart", "evaluer la conformite", "evaluer le controle",
+    "audit", "conformite", "controle", "preuve", "preuves",
+    "evidence", "verification", "verifier", "non conforme",
+    "lacune", "risque", "remediation", "remedier", "nist",
+    "ssdf", "gap analysis", "evaluer la conformite",
+    "evaluer le controle",
 }
+
+AUDIT_PATTERNS = (
+    r"\becart\w*\b",
+    r"\bexecut\w*\b",
+    r"\bconfigur\w*\b",
+)
 
 DOCUMENT_KEYWORDS = {
-    "explique le fichier", "expliquer le fichier", "explique ce fichier",
-    "contenu du fichier", "analyse le fichier", "structure du fichier",
-    "que contient", "a quoi sert le fichier", "role du fichier",
-    "comment fonctionne le workflow", "explique le workflow",
-    "decris le workflow", "resume le fichier", "résume le fichier",
-    # Questions sur les jobs et les workflows sans nom de fichier explicite
-    "le workflow contient",
-    "ce workflow contient",
-    "dans le workflow",
-    "dans ce workflow",
-    "le workflow comporte",
-    "les jobs du workflow",
-    "quels sont les jobs",
-    "liste les jobs",
-    "job nommé",
-    "job existe",
-    "job appelé",
-    "job qui fait",
-    "job qui execute",
-    "job qui lance",
-    "job qui run",
-    "job qui build",
-    "job qui test",
-
-}
-
-REPOSITORY_KEYWORDS = {
-    "dans ce depot", "dans le depot", "dans ce repository", "dans le repository",
-    "dans ce projet", "de ce projet", "du projet", "du depot", "du repository",
-    "code source", "arborescence", "architecture du projet", "architecture generale",
-    "langages utilises dans", "technologies utilisees dans", "technologies du projet",
-    "fichiers du projet", "notre application",
+    "explique le fichier", "expliquer le fichier",
+    "explique ce fichier", "contenu du fichier",
+    "analyse le fichier", "structure du fichier",
+    "que contient", "a quoi sert le fichier",
+    "role du fichier", "comment fonctionne le workflow",
+    "explique le workflow", "decris le workflow",
+    "resume le fichier", "resume le readme",
+    "le workflow contient", "ce workflow contient",
+    "dans le workflow", "dans ce workflow",
+    "le workflow comporte", "les jobs du workflow",
+    "quels sont les jobs", "liste les jobs",
+    "job nomme", "job existe", "job appele",
+    "job qui fait", "job qui execute", "job qui lance",
+    "job qui run", "job qui build", "job qui test",
 }
 
 FOLLOWUP_PREFIXES = (
-    "et ", "donc ", "alors ", "dans ce cas ", "pour ce fichier ",
-    "pour ce workflow ", "ce fichier ", "ce workflow ", "cette configuration ",
+    "et ", "donc ", "alors ", "dans ce cas ",
+    "pour ce fichier ", "pour ce workflow ",
+    "ce fichier ", "ce workflow ", "cette configuration ",
     "ces resultats ", "peux-tu preciser", "peux tu preciser",
-    "peux-tu developper", "peux tu developper", "donne un exemple",
-    "un exemple", "continue", "pourquoi", "comment ca",
+    "peux-tu developper", "peux tu developper",
+    "donne un exemple", "un exemple", "continue",
+    "quelles preuves manquent encore",
+    "pourquoi cette execution", "pourquoi l execution",
+    "pourquoi ce resultat",
+    "que signifie non verifie",
+    "que dois-je collecter", "que dois je collecter",
+    "comment confirmer cette execution",
 )
 
 FILE_PATTERN = re.compile(
@@ -70,58 +66,74 @@ FILE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
-CONTROL_PATTERN = re.compile(r"\b(?:PW|PO|PS|RV)\.\d+(?:\.\d+)+\b", re.IGNORECASE)
+README_PATTERN = re.compile(
+    r"(?<!\w)readme(?:\.md)?(?![\w.-])",
+    re.IGNORECASE,
+)
+
+CONTROL_PATTERN = re.compile(
+    r"\b(?:PW|PO|PS|RV)\.\d+(?:\.\d+)+\b",
+    re.IGNORECASE,
+)
 
 
 def contains_keyword(text: str, keywords: set[str]) -> bool:
     normalized = normalize_text(text)
+
     for keyword in keywords:
         needle = normalize_text(keyword)
+
         if not needle:
             continue
-        # Expressions à plusieurs mots : recherche de sous-chaîne ;
-        # mots simples : limites de tokens pour éviter les faux positifs.
+
         if " " in needle:
             if needle in normalized:
                 return True
         elif re.search(rf"(?<!\w){re.escape(needle)}(?!\w)", normalized):
             return True
+
     return False
+
+
+def contains_audit_pattern(text: str) -> bool:
+    normalized = normalize_text(text)
+    return any(re.search(pattern, normalized) for pattern in AUDIT_PATTERNS)
 
 
 def is_followup_question(question: str, history=None) -> bool:
     if not history:
         return False
+
     normalized = normalize_text(question)
     return normalized.startswith(FOLLOWUP_PREFIXES)
 
 
 def classify_intent(question: str, history=None) -> str:
-    """Retourne audit, document, followup ou general (jamais out_of_scope)."""
+    """Return audit, document, followup or general."""
+
     question = str(question or "").strip()
+
     if not question:
         return "general"
 
     normalized = normalize_text(question)
 
-    if CONTROL_PATTERN.search(question) or contains_keyword(normalized, AUDIT_KEYWORDS):
+    if is_followup_question(question, history):
+        return "followup"
+
+    if CONTROL_PATTERN.search(question):
         return "audit"
 
-    # La présence d'un chemin/fichier explicite est plus probante que
-    # les mots génériques de la question.
-    if FILE_PATTERN.search(question):
+    if contains_keyword(normalized, AUDIT_KEYWORDS):
+        return "audit"
+
+    if contains_audit_pattern(normalized):
+        return "audit"
+
+    if FILE_PATTERN.search(question) or README_PATTERN.search(question):
         return "document"
 
     if contains_keyword(normalized, DOCUMENT_KEYWORDS):
         return "document"
 
-    if is_followup_question(question, history):
-        return "followup"
-
-    # Les questions de synthèse sur le dépôt restent dans le mode general :
-    # le routeur RAG sait qu'elles doivent néanmoins chercher des preuves.
-    if contains_keyword(normalized, REPOSITORY_KEYWORDS):
-        return "general"
-
-    # Les questions pédagogiques sans référence au dépôt sont générales.
     return "general"

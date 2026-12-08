@@ -410,6 +410,7 @@ def hybrid_search(
     top_k: int = 8,
     source_types=None,
     source_paths=None,
+    candidate_k: int | None = None,
 ):
     """
     Pipeline de recherche hybride :
@@ -460,8 +461,11 @@ def hybrid_search(
 
     final_results = []
 
+    # Elargir le pool avant le controle de provenance.
+    candidate_limit = max(top_k, int(candidate_k or top_k))
+
     for rank, item in enumerate(
-        fused_results[:top_k],
+        fused_results[:candidate_limit],
         start=1,
     ):
 
